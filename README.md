@@ -1,4 +1,15 @@
+![community: illustrative local UOR Foundation PNG, not approved project artwork](assets/readme-banner-PLACEHOLDER.png)
+
+*Illustrative placeholder pending Foundation brand review.*
+
 # UOR Foundation Community
+
+**A modeled set of Foundation community decisions and operational rules.** The source distinguishes its formal application model from the website and its real-world governance outcomes.
+
+[What is included](#what-is-in-it) · [CHAOSS model](#the-chaoss-register) · [Decision apps](#the-decision-apps) · [Future work](#where-this-is-going) · [Product facets](#product-facets) · [Conformance evidence](CONFORMANCE.md)
+
+[![Verification evidence](https://img.shields.io/badge/evidence-conformance-718096)](CONFORMANCE.md)
+
 
 The community model of the UOR Foundation, as a Prism application. It brings
 the Foundation's own norms (the Bylaws, the governance framework, the TOC
