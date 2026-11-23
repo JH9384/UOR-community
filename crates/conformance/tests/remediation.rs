@@ -147,3 +147,51 @@ fn remediation_rm_03() {
         "the release counts every open claim"
     );
 }
+
+/// `RM-04`: No workflow or script can perform an unqualified settings write.
+#[test]
+fn remediation_rm_04() {
+    let generator = read("remediation/project.mjs");
+    let script = read("remediation/apply-settings.sh");
+    let workflow = read(".github/workflows/apply-settings.yml");
+
+    assert!(generator.contains("BLOCKED_SETTINGS: GitHub ruleset PUT"));
+    assert!(script.contains("BLOCKED_SETTINGS: GitHub ruleset PUT"));
+    assert!(script.contains("--preflight"));
+    assert!(script.contains("integration_id: 15368"));
+    assert!(
+        script.find("BLOCKED_SETTINGS: GitHub ruleset PUT").unwrap()
+            < script
+                .find("apply=0 # read-only compatibility flag")
+                .unwrap(),
+        "the fail-closed barrier must precede all write-mode dispatch"
+    );
+    assert!(!workflow.contains("ORG_ADMIN_TOKEN"));
+    assert!(!workflow.contains("      - name: Apply"));
+    assert!(!workflow.contains("types: [opened, synchronize, reopened, labeled]"));
+
+    let output = std::process::Command::new("node")
+        .args([
+            "--test",
+            "--test-reporter=tap",
+            "remediation/settings-safety.test.mjs",
+        ])
+        .current_dir(root())
+        .output()
+        .expect("Node.js must run the governed settings acceptance tests");
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(output.status.success(), "RM-04 failed:\n{stdout}\n{stderr}");
+    for evidence in [
+        "# tests 10",
+        "# pass 10",
+        "# fail 0",
+        "# skipped 0",
+        "# cancelled 0",
+    ] {
+        assert!(
+            stdout.lines().any(|line| line.trim() == evidence),
+            "RM-04 must reject omitted, skipped, or cancelled tests: missing {evidence}\n{stdout}"
+        );
+    }
+}

@@ -208,6 +208,12 @@ suite = "remediation"
 statement = "A change only a maintainer or owner can decide, and a norm no change can reach, is carried as an open claim with its evidence, never defaulted; no change is applied to another repository until the Foundation's owners approve it"
 
 [[id]]
+id = "RM-04"
+level = "build"
+suite = "remediation"
+statement = "The organization settings projector produces read-only owner-reviewable plans, blocks automated apply where safe atomic ruleset replacement is unavailable, and refuses missing or weakened checks in its explicit preflight; neither pull requests nor manual workflow runs mutate live repository settings"
+
+[[id]]
 id = "HL-01"
 level = "build"
 suite = "health"
